@@ -63,6 +63,7 @@ class SegmentEffortController extends Controller
         $segment_efforts = [];
         $segment_efforts = $activity ? $activity['segment_efforts'] : request()->input('segment_efforts' ?? []);
         // TODO: remove logging after testing
+        Log::channel('gsv')->info('SegmentEffortController::store() called');
         Log::channel('gsv')->info('$activity = ');
         Log::channel('gsv')->info($activity);
         Log::channel('gsv')->info('$segment_efforts = ');

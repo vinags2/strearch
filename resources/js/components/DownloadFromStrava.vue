@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { error_message, whatWeAreDownloading } from '@/functions/Flags.js';
 import { getStravaData } from '@/functions/StravaAPI.js';
+import { log } from '@/functions/StrearchAPI';
 import { Download } from 'lucide-vue-next';
 import Button from 'primevue/button';
 import { defineEmits, onMounted, ref } from 'vue';
@@ -38,13 +39,18 @@ function showDialog() {
 }
 
 async function getData() {
+    log('DownloadFromStrava::getData() called ');
+    log('Downloading ' + whatWeAreDownloading(props.flag) + ' information from Strava');
     const flag = await getStravaData(props.flag);
     if (!flag) {
         showSuccessBeforeClosing(0, false);
+        log('Download of ' + whatWeAreDownloading(props.flag) + ' information from Strava failed with flag ' + flag);
+        log('Error message: ' + error_message(flag, true));
         return;
     }
 
     showSuccessBeforeClosing(flag, true);
+    log('Download of ' + whatWeAreDownloading(props.flag) + ' information from Strava completed successfully');
 }
 
 function showSuccessBeforeClosing(flag: number, success: boolean = true) {

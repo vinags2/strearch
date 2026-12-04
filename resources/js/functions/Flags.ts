@@ -24,6 +24,20 @@ import axios from 'axios';
 export let debug = true;
 let butStillLogErrors = true;
 
+export let strava_return_code = 0;
+
+export let strava_return_codes = {
+    200: 'Successful request`',
+    400: 'Bad Request',
+    401: 'Unauthorizedi access',
+    403: 'Forbiddeni access',
+    404: 'Not Found',
+    429: 'Rate Limit Exceeded',
+    500: 'Internal Server Error',
+    502: 'Bad Gateway',
+    503: 'Service Unavailable',
+};
+
 export const whatWeAreDownloading = (flag: number = 0) => {
     switch (flag) {
         case 1:
@@ -169,10 +183,12 @@ export async function async_axios({ url, flag, method = 'get', post_data = '' }:
             data = await axios.post(url, post_data);
         }
         log2Console({ flag: flag });
+        console.log('async_axios returned data = ', data);
         return { error: error, data: data.data };
     } catch (axios_error: any) {
         error = true;
         sendErrorNotification(flag, axios_error.status, axios_error.response.data);
+        console.log('async_axios returned error = ', axios_error);
         return { error: error, data: axios_error };
     }
 }

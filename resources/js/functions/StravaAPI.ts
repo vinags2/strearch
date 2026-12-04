@@ -35,6 +35,7 @@ async function getActivitiesData(all: boolean = false) {
         let parameters = `after=${after}&per_page=${per_page}&page=${pageNo++}`;
         let full_url = createUrl({ url: activities_url, parameters: parameters });
         ret = await async_axios({ url: full_url, flag: 10 });
+        console.log('getActivitiesData', ret);
         if (ret?.error) {
             moreData = false;
         } else {
@@ -59,6 +60,7 @@ async function getAthleteData() {
 async function getAnActivity(id: number) {
     let full_url = createUrl({ url: activity_url, id: id });
     const ret = await async_axios({ url: full_url, flag: 6 });
+    console.log('getAnActivity', ret);
     if (!ret.error) {
         await save_activity(ret.data);
     }
