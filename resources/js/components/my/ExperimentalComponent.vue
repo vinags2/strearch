@@ -2,12 +2,6 @@
 import { getStravaData } from '@/functions/StravaAPI';
 import Button from 'primevue/button';
 import { ref } from 'vue';
-const props = defineProps({
-    aProp: {
-        type: Object,
-        default: { key: 'value from the componenent itself' },
-    },
-});
 
 const fullActivity = ref<any>();
 

@@ -2,7 +2,6 @@
 import { useForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
-import { FilterMatchMode, FilterOperator } from '@primevue/core/api';
 import Button from 'primevue/button';
 import Column from 'primevue/column';
 import DataTable from 'primevue/datatable';
@@ -129,30 +128,30 @@ function myExportFunction(data) {
     } else return data.data;
 }
 const t1 = ref(justTheFilter.value.start_date_local);
-function changeDateFilter() {
-    // if (!justTheFilter.value.start_date_local) {
-    justTheFilter.value.start_date_local = { constraints: [] };
-    // }
-    justTheFilter.value.start_date_local = {
-        operator: FilterOperator.AND,
-        constraints: [
-            {
-                value: new Date('2024-01-01T00:00:00'),
-                matchMode: FilterMatchMode.DATE_BEFORE,
-            },
-            {
-                // value: new Date('2024-01-01T00:00:00'),
-                value: new Date('2023-11-30T00:00:00'),
-                matchMode: FilterMatchMode.DATE_AFTER,
-            },
-            // {
-            //     value: new Date('2024-12-31T23:59:59'),
-            //     matchMode: 'lte',
-            // },
-        ],
-    };
-    t1.value = justTheFilter.value.start_date_local;
-}
+// function changeDateFilter() {
+//     // if (!justTheFilter.value.start_date_local) {
+//     justTheFilter.value.start_date_local = { constraints: [] };
+//     // }
+//     justTheFilter.value.start_date_local = {
+//         operator: FilterOperator.AND,
+//         constraints: [
+//             {
+//                 value: new Date('2024-01-01T00:00:00'),
+//                 matchMode: FilterMatchMode.DATE_BEFORE,
+//             },
+//             {
+//                 // value: new Date('2024-01-01T00:00:00'),
+//                 value: new Date('2023-11-30T00:00:00'),
+//                 matchMode: FilterMatchMode.DATE_AFTER,
+//             },
+//             // {
+//             //     value: new Date('2024-12-31T23:59:59'),
+//             //     matchMode: 'lte',
+//             // },
+//         ],
+//     };
+//     t1.value = justTheFilter.value.start_date_local;
+// }
 </script>
 <template>
     <!-- <div class="mt-4">justTheFilter = {{ justTheFilter }}</div>
