@@ -6,6 +6,7 @@ use App\Models\Activity;
 use App\Models\Setting;
 use App\Traits\Utilities;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -67,6 +68,7 @@ class ActivityController extends Controller
         foreach ($request->input() as $activity) {
             $this->store_one_activity($activity);
             $activity = (new getDataFromStravaController)->getAnActivity($activity['id']);
+            // Log::channel('gsv')->info('Activity = '.$activity['name'] ?? 'null');
             (new SegmentEffortController)->store($activity);
         }
 
@@ -80,6 +82,7 @@ class ActivityController extends Controller
 
         $this->store_one_activity(request()->all());
 
+        Log::channel('gsv')->info('Activity = '.request()->input('name') ?? 'null');
         (new SegmentEffortController)->store();
 
         return response()->json(['status' => 'Saving was successful'], 201);
@@ -188,6 +191,7 @@ class ActivityController extends Controller
     {
         if (str_contains($activity['name'], 'Biketerra - ')) {
             $activity['name'] = str_replace('Biketerra - ', '', $activity['name']);
+            $activity['device_name'] = 'Biketerra';
         }
 
         return $activity;

@@ -64,12 +64,9 @@ class SegmentEffortController extends Controller
         $segment_efforts = $activity ? $activity['segment_efforts'] : request()->input('segment_efforts' ?? []);
         // TODO: remove logging after testing
         Log::channel('gsv')->info('SegmentEffortController::store() called');
-        Log::channel('gsv')->info('$activity = ');
-        Log::channel('gsv')->info($activity);
-        Log::channel('gsv')->info('$segment_efforts = ');
-        Log::channel('gsv')->info($segment_efforts);
         foreach ($segment_efforts as $segment_effort) {
             $this->store_one_segment_effort($segment_effort);
+            Log::channel('gsv')->info('Saved segment effort = '.$segment_effort['name'] ?? 'null');
         }
 
         return response()->json(['status' => 'Saving was successful'], 201);

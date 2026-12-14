@@ -21,7 +21,7 @@ import axios from 'axios';
 // 26 = Data has been logged in Laravel
 
 // (do not) show debug messages in the console
-export let debug = true;
+export let debug = false;
 let butStillLogErrors = true;
 
 export let strava_return_code = 0;
@@ -183,12 +183,12 @@ export async function async_axios({ url, flag, method = 'get', post_data = '' }:
             data = await axios.post(url, post_data);
         }
         log2Console({ flag: flag });
-        console.log('async_axios returned data = ', data);
+        // console.log('async_axios returned data = ', data);
         return { error: error, data: data.data };
     } catch (axios_error: any) {
         error = true;
         sendErrorNotification(flag, axios_error.status, axios_error.response.data);
-        console.log('async_axios returned error = ', axios_error);
+        // console.log('async_axios returned error = ', axios_error);
         return { error: error, data: axios_error };
     }
 }

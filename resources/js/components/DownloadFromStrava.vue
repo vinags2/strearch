@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { error_message, whatWeAreDownloading } from '@/functions/Flags.js';
-import { getStravaData } from '@/functions/StravaAPI.js';
+import { currentlyDownloading, getStravaData } from '@/functions/StravaAPI.js';
 import { log } from '@/functions/StrearchAPI';
 import { Download } from 'lucide-vue-next';
 import Button from 'primevue/button';
@@ -69,7 +69,12 @@ function showSuccessBeforeClosing(flag: number, success: boolean = true) {
 }
 
 onMounted(() => {
-    if (!props.withDialog) showDialog();
+    if (!props.withDialog) {
+        log('DownloadFromStrava.vue mounted with props.withDialog = false');
+        showDialog();
+    } else {
+        log('DownloadFromStrava.vue mounted with props.withDialog = true');
+    }
 });
 </script>
 <template>
@@ -94,7 +99,7 @@ onMounted(() => {
             <div
                 class="animate-pulse rounded-full bg-blue-200 px-3 py-1 text-center text-xs font-medium leading-none text-blue-800 dark:bg-blue-900 dark:text-blue-200"
             >
-                downloading...
+                downloading {{ currentlyDownloading }}...
             </div>
             <div class="font-small py-3">There is a limit of 4000 activities per download</div>
         </div>

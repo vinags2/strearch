@@ -1,6 +1,8 @@
 This is what is called when retrieving and saving a number of activities:
 
 - The user starts in ActivitiesTable.vue
+- Which opens the component ActivitiesTable.vue
+
 - Which contains the component DownloadFromStrava.vue
 - The user clicks on the 'Download' icon
 - which calls getdata()

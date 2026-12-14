@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useForm } from '@inertiajs/vue3';
-import { computed, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 
 import ActivityDetails from '@/components/my/ActivityDetails.vue';
 import SegmentsTable from '@/components/my/SegmentsTable.vue';
@@ -16,8 +16,9 @@ import MultiSelect from 'primevue/multiselect';
 import { BadgePlus, Bike, Delete, Download } from 'lucide-vue-next';
 
 import DownloadFromStrava from '@/components/DownloadFromStrava.vue';
+import { log } from '@/functions/StrearchAPI';
 
-import { getStravaData } from '@/functions/StravaAPI';
+import { currentlyDownloading, getStravaData } from '@/functions/StravaAPI';
 
 import { useStrearchData } from '@/stores/StrearchStore';
 import { storeToRefs } from 'pinia';
@@ -60,10 +61,13 @@ function processSuccessfulDeletion() {
 const deletionSucceeded = ref(false);
 const deletionFailed = ref(false);
 const reDownloadOccurred = ref(false);
+const showProgress = ref(false);
 
 async function downloadAnActivity() {
+    showProgress.value = true;
     const flag = await getStravaData(6, currentId.value);
     showSuccessBeforeClosing(flag != 0);
+    showProgress.value = false;
     closeDialog();
 }
 
@@ -172,6 +176,9 @@ function changeDateFilter() {
     };
     t1.value = justTheFilter.value.start_date_local;
 }
+onMounted(() => {
+    log('Entered ActivitiesTable.vue');
+});
 </script>
 <template>
     <!-- <div class="mt-4">justTheFilter = {{ justTheFilter }}</div>
@@ -447,33 +454,36 @@ function changeDateFilter() {
         </template>
     </DataTable>
     <Dialog v-model:visible="alertIsVisible" modal :closable="false" header="Edit Activity" style="background-color: #f0f8ff">
-        <div v-if="deletionSucceeded">
-            <div class="mt-2" v-if="reDownloadOccurred">The re-download of the activity:</div>
-            <div class="mt-2" v-else>The deletion of the activity:</div>
-            <div class="mt-2 italic">"{{ currentTitle }}"</div>
-            <div class="mt-2">was successful.</div>
-            <div class="mt-2 text-red-500">[Note that the activity in Strava was not altered.]</div>
-        </div>
-        <div v-else-if="deletionFailed">
-            <div class="mt-2" v-if="reDownloadOccurred">The re-download of the activity:</div>
-            <div class="mt-2" v-else>The deletion of the activity:</div>
-            <div class="mt-2 italic">"{{ currentTitle }}"</div>
-            <div class="mt-2">FAILED.</div>
-        </div>
+        <div v-if="showProgress" class="mt-2">Processing {{ currentlyDownloading }}...</div>
         <div v-else>
-            <div class="mt-2">You may delete the local copy of the activity:</div>
-            <div class="mt-2 italic">"{{ currentTitle }}"</div>
-            <div class="mt-2">or re-download it from Strava.</div>
-            <div class="mt-2 text-red-500">[The activity in Strava is not altered.]</div>
-        </div>
-        <div class="mt-4 grid grid-cols-3 content-between gap-4">
-            <Button @click="alertIsVisible = false" size="small" severity="info">Close</Button>
-            <Button v-show="!deletionFailed && !deletionSucceeded" @click="downloadAnActivity" size="small" severity="info">Download</Button>
-            <form class="space-y-6" @submit="deleteActivity">
-                <Button v-show="!deletionFailed && !deletionSucceeded" size="small" severity="danger" type="submit" :disabled="form.processing"
-                    >Delete</Button
-                >
-            </form>
+            <div v-if="deletionSucceeded">
+                <div class="mt-2" v-if="reDownloadOccurred">The re-download of the activity:</div>
+                <div class="mt-2" v-else>The deletion of the activity:</div>
+                <div class="mt-2 italic">"{{ currentTitle }}"</div>
+                <div class="mt-2">was successful.</div>
+                <div class="mt-2 text-red-500">[Note that the activity in Strava was not altered.]</div>
+            </div>
+            <div v-else-if="deletionFailed">
+                <div class="mt-2" v-if="reDownloadOccurred">The re-download of the activity:</div>
+                <div class="mt-2" v-else>The deletion of the activity:</div>
+                <div class="mt-2 italic">"{{ currentTitle }}"</div>
+                <div class="mt-2">FAILED.</div>
+            </div>
+            <div v-else>
+                <div class="mt-2">You may delete the local copy of the activity:</div>
+                <div class="mt-2 italic">"{{ currentTitle }}"</div>
+                <div class="mt-2">or re-download it from Strava.</div>
+                <div class="mt-2 text-red-500">[The activity in Strava is not altered.]</div>
+            </div>
+            <div class="mt-4 grid grid-cols-3 content-between gap-4">
+                <Button @click="alertIsVisible = false" size="small" severity="info">Close</Button>
+                <Button v-show="!deletionFailed && !deletionSucceeded" @click="downloadAnActivity" size="small" severity="info">Download</Button>
+                <form class="space-y-6" @submit="deleteActivity">
+                    <Button v-show="!deletionFailed && !deletionSucceeded" size="small" severity="danger" type="submit" :disabled="form.processing"
+                        >Delete</Button
+                    >
+                </form>
+            </div>
         </div>
     </Dialog>
     <Dialog

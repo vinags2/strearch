@@ -1,5 +1,7 @@
 import { async_axios } from '@/functions/Flags.js';
 
+let logging: boolean = false;
+
 export async function saveAccessToken(saved_access_token: string, saved_refresh_token: string) {
     const route_to_save_token = route('token.save', [saved_access_token, saved_refresh_token]);
     return await async_axios({ url: route_to_save_token, flag: 2, method: 'post' });
@@ -35,5 +37,8 @@ export async function update_segment_efforts() {
 }
 
 export async function log($data: any) {
+    if (!logging) {
+        return;
+    }
     return await async_axios({ url: route('log', $data), flag: 26 });
 }
