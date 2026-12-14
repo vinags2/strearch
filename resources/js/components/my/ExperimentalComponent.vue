@@ -16,7 +16,7 @@ async function getFullActivity() {
     </div>
     <div class="mt-4 font-bold" v-if="fullActivity">{{ fullActivity }}</div>
     <div class="mt-4 font-bold" v-if="fullActivity">Segment Names</div>
-    <div class="mt-4">
+    <!-- <div class="mt-4">
         <li class="ml-4" v-if="fullActivity" v-for="segment in fullActivity.segment_efforts">{{ segment.name }}</li>
-    </div>
+    </div> -->
 </template>

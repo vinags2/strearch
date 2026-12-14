@@ -150,7 +150,7 @@ function myExportFunction(data) {
         return formatDate(data.data);
     } else return data.data;
 }
-const t1 = ref(justTheFilter.value.start_date_local);
+// const t1 = ref(justTheFilter.value.start_date_local);
 
 // function changeDateFilter() {
 //     // if (!justTheFilter.value.start_date_local) {
