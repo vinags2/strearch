@@ -446,11 +446,6 @@ onMounted(() => {
                         <Download color="blue" :size="16" />
                     </Button>
                 </div>
-                <div v-if="autoUpdateComplete" class="">
-                    <span class="">Re-download all activities from Strava</span>
-                    <DownloadFromStrava @newdownload="get_activities" :flag="23"></DownloadFromStrava>
-                </div>
-                <div v-else></div>
             </div>
         </template>
     </DataTable>

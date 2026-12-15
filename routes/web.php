@@ -33,6 +33,7 @@ Route::middleware(['auth', 'verified', 'registeredWithStrava'])->group(function 
     Route::get('experimental', [ExperimentalController::class, 'index'])->name('experimental');
     Route::get('profile/preferences', [SettingController::class, 'edit'])->name('preferences.edit');
     Route::patch('profile/preferences', [SettingController::class, 'update'])->name('preferences.update');
+    Route::get('profile/maintenance', [SettingController::class, 'maintain'])->name('maintenance.index');
 
     // API routes to save data
     Route::post('/strava/access_token/save/{access_token}/{refresh_token}', [StravaController::class, 'store'])->name('token.save');

@@ -18,6 +18,10 @@ const sidebarNavItems: NavItem[] = [
         href: route('preferences.edit'),
     },
     {
+        title: 'Maintenance',
+        href: route('maintenance.index'),
+    },
+    {
         title: 'Logout',
         href: route('logout.also'),
     },
